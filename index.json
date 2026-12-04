@@ -2,7 +2,7 @@
   "registry_name": "Attune Standard Pack Index",
   "registry_url": "https://github.com/attune-system/index",
   "version": "1.0",
-  "last_updated": "2026-10-30T14:36:44Z",
+  "last_updated": "2026-12-04T20:58:17Z",
   "packs": [
     {
       "ref": "activedirectory",
@@ -4647,8 +4647,8 @@
     {
       "ref": "nodejs_example",
       "label": "Node.js Example Pack",
-      "description": "Example pack demonstrating Node.js actions, a counter sensor with keystore integration, and HTTP requests",
-      "version": "1.0.1",
+      "description": "Example pack demonstrating Node.js actions, a counter sensor with live cache state, and HTTP requests",
+      "version": "1.0.2",
       "author": "Attune Team",
       "license": "MIT",
       "keywords": [
@@ -4666,13 +4666,13 @@
         {
           "type": "git",
           "url": "https://github.com/attune-packs/nodejs_example.git",
-          "ref": "f056a2ceaba0f1201fe7efc169a7efba926e64c3",
-          "checksum": "sha256:f5d778544da066c843cd4955e07621bea2a2955c9be4487d63cac19a6c0cc804"
+          "ref": "08ab79aa047ef60fd9b63c4b9bc338a7d8bd16ad",
+          "checksum": "sha256:fe79ee75747965ed7c2b70892d4eac83e3576c3312d33dff38bed09ed0870a65"
         },
         {
           "type": "archive",
-          "url": "https://codeload.github.com/attune-packs/nodejs_example/tar.gz/f056a2ceaba0f1201fe7efc169a7efba926e64c3",
-          "checksum": "sha256:fbbb9e02ba6d88dcf7cdb11fbfd5f04c8bf8f4453a7c4939c203fb797d406359"
+          "url": "https://codeload.github.com/attune-packs/nodejs_example/tar.gz/08ab79aa047ef60fd9b63c4b9bc338a7d8bd16ad",
+          "checksum": "sha256:f3ceb42e03417932485076c33946c6f7fab540808a00feab272bc1cbfcc69e66"
         }
       ],
       "contents": {
@@ -4683,7 +4683,7 @@
           },
           {
             "name": "http_example",
-            "description": "Makes an HTTP GET request to example.com using the node-fetch library"
+            "description": "Makes an HTTP GET request to example.com using Node.js HTTP modules"
           },
           {
             "name": "read_counter",
@@ -4693,7 +4693,7 @@
         "sensors": [
           {
             "name": "counter_sensor",
-            "description": "Emits periodic counter events with per-rule state stored in the Attune keystore"
+            "description": "Emits periodic counter events with per-rule state stored in the sensor-owned live cache"
           }
         ],
         "triggers": [
@@ -4718,17 +4718,16 @@
           "examples",
           "counter",
           "sensor",
-          "keystore",
+          "cache",
           "http"
         ],
         "node_dependencies": [
-          "node-fetch@^3.3.0",
-          "amqplib@^0.10.0"
+          "attune-sdk@0.5.19"
         ],
         "documentation_url": "https://github.com/attune-automation/pack-nodejs-example",
         "repository_url": "https://github.com/attune-automation/pack-nodejs-example",
         "default_branch": "main",
-        "commit": "f056a2ceaba0f1201fe7efc169a7efba926e64c3",
+        "commit": "08ab79aa047ef60fd9b63c4b9bc338a7d8bd16ad",
         "stars": 0,
         "repository_id": 1244975606
       },
@@ -5699,8 +5698,8 @@
     {
       "ref": "python_example",
       "label": "Python Example Pack",
-      "description": "Example pack demonstrating Python actions, work queues, and an SDK-based counter sensor with keystore integration",
-      "version": "1.0.1",
+      "description": "Example pack demonstrating Python actions, work queues, and an SDK-based counter sensor with live cache state",
+      "version": "1.0.2",
       "author": "Attune Team",
       "license": "MIT",
       "keywords": [
@@ -5718,20 +5717,20 @@
         {
           "type": "git",
           "url": "https://github.com/attune-packs/python_example.git",
-          "ref": "e6c725ed4470acaa25a21db2a797011927f94faa",
-          "checksum": "sha256:c62c884ea14d4fdf097b1ad16bae899f4611383e25f9077b79a75a1985086fba"
+          "ref": "e2122776e92908b324e3dc4a82afcfb0b29bda5f",
+          "checksum": "sha256:b19603c3dcf4000b271f28b616a681ccc651c6b18e698f1a3f7e4b91749e6280"
         },
         {
           "type": "archive",
-          "url": "https://codeload.github.com/attune-packs/python_example/tar.gz/e6c725ed4470acaa25a21db2a797011927f94faa",
-          "checksum": "sha256:3c206ed329cc0f560262b1fdc3f22cf2715b675c55bc6603b14b96ff61af9b23"
+          "url": "https://codeload.github.com/attune-packs/python_example/tar.gz/e2122776e92908b324e3dc4a82afcfb0b29bda5f",
+          "checksum": "sha256:21e02e258685d2a307d2aef6671db98fde8ae977a4c45afacb917907f0af2a9e"
         }
       ],
       "contents": {
         "actions": [
           {
             "name": "artifact_demo",
-            "description": "Creates a file artifact (written directly to the shared volume) and a progress artifact, updating progress over multiple iterations"
+            "description": "Uploads a file artifact and updates a progress artifact over multiple iterations"
           },
           {
             "name": "flaky_fail",
@@ -5765,7 +5764,7 @@
         "sensors": [
           {
             "name": "counter_sensor",
-            "description": "Emits periodic counter events with per-rule state stored in the Attune keystore"
+            "description": "Emits periodic counter events with per-rule state stored in the sensor-owned live cache"
           }
         ],
         "triggers": [
@@ -5796,16 +5795,16 @@
           "work-queue",
           "counter",
           "sensor",
-          "keystore",
+          "cache",
           "http"
         ],
         "python_dependencies": [
-          "attune-sdk[sensor]>=0.1.0"
+          "attune-sdk[sensor]==0.5.12"
         ],
         "documentation_url": "https://github.com/attune-automation/pack-python-example",
         "repository_url": "https://github.com/attune-automation/pack-python-example",
         "default_branch": "main",
-        "commit": "e6c725ed4470acaa25a21db2a797011927f94faa",
+        "commit": "e2122776e92908b324e3dc4a82afcfb0b29bda5f",
         "stars": 0,
         "repository_id": 1244962932
       },
