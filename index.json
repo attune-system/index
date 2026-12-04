@@ -2,7 +2,7 @@
   "registry_name": "Attune Standard Pack Index",
   "registry_url": "https://github.com/attune-system/index",
   "version": "1.0",
-  "last_updated": "2026-10-30T14:36:44Z",
+  "last_updated": "2026-12-04T05:45:19Z",
   "packs": [
     {
       "ref": "activedirectory",
@@ -5699,8 +5699,8 @@
     {
       "ref": "python_example",
       "label": "Python Example Pack",
-      "description": "Example pack demonstrating Python actions, work queues, and an SDK-based counter sensor with keystore integration",
-      "version": "1.0.1",
+      "description": "Example pack demonstrating Python actions, work queues, and an SDK-based counter sensor with live cache state",
+      "version": "1.0.2",
       "author": "Attune Team",
       "license": "MIT",
       "keywords": [
@@ -5718,20 +5718,20 @@
         {
           "type": "git",
           "url": "https://github.com/attune-packs/python_example.git",
-          "ref": "e6c725ed4470acaa25a21db2a797011927f94faa",
-          "checksum": "sha256:c62c884ea14d4fdf097b1ad16bae899f4611383e25f9077b79a75a1985086fba"
+          "ref": "e2122776e92908b324e3dc4a82afcfb0b29bda5f",
+          "checksum": "sha256:b19603c3dcf4000b271f28b616a681ccc651c6b18e698f1a3f7e4b91749e6280"
         },
         {
           "type": "archive",
-          "url": "https://codeload.github.com/attune-packs/python_example/tar.gz/e6c725ed4470acaa25a21db2a797011927f94faa",
-          "checksum": "sha256:3c206ed329cc0f560262b1fdc3f22cf2715b675c55bc6603b14b96ff61af9b23"
+          "url": "https://codeload.github.com/attune-packs/python_example/tar.gz/e2122776e92908b324e3dc4a82afcfb0b29bda5f",
+          "checksum": "sha256:21e02e258685d2a307d2aef6671db98fde8ae977a4c45afacb917907f0af2a9e"
         }
       ],
       "contents": {
         "actions": [
           {
             "name": "artifact_demo",
-            "description": "Creates a file artifact (written directly to the shared volume) and a progress artifact, updating progress over multiple iterations"
+            "description": "Uploads a file artifact and updates a progress artifact over multiple iterations"
           },
           {
             "name": "flaky_fail",
@@ -5765,7 +5765,7 @@
         "sensors": [
           {
             "name": "counter_sensor",
-            "description": "Emits periodic counter events with per-rule state stored in the Attune keystore"
+            "description": "Emits periodic counter events with per-rule state stored in the sensor-owned live cache"
           }
         ],
         "triggers": [
@@ -5796,16 +5796,16 @@
           "work-queue",
           "counter",
           "sensor",
-          "keystore",
+          "cache",
           "http"
         ],
         "python_dependencies": [
-          "attune-sdk[sensor]>=0.1.0"
+          "attune-sdk[sensor]==0.5.12"
         ],
         "documentation_url": "https://github.com/attune-automation/pack-python-example",
         "repository_url": "https://github.com/attune-automation/pack-python-example",
         "default_branch": "main",
-        "commit": "e6c725ed4470acaa25a21db2a797011927f94faa",
+        "commit": "e2122776e92908b324e3dc4a82afcfb0b29bda5f",
         "stars": 0,
         "repository_id": 1244962932
       },
